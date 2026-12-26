@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cboq57h3y5pbg"]
+
+[ext_resource type="Texture2D" uid="uid://cpwvwy0i1l6e4" path="res://assets/revolver.png" id="1_37vaw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlopr"]
+atlas = ExtResource("1_37vaw")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_844u3"]
+atlas = ExtResource("1_37vaw")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k0e7"]
+atlas = ExtResource("1_37vaw")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uolhl"]
+atlas = ExtResource("1_37vaw")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glgif"]
+atlas = ExtResource("1_37vaw")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ei6bp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlopr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_844u3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k0e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uolhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glgif")
+}],
+"loop": 0,
+"name": &"Shot",
+"speed": 10.0
+}]
+
+[node name="Revolver" type="AnimatedSprite2D" unique_id=140919484]
+sprite_frames = SubResource("SpriteFrames_ei6bp")
+animation = &"Shot"
+frame = 4
+frame_progress = 1.0
