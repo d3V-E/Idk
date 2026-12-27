@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://yvto8xejxa8m" path="res://scripts/main_charecter.gd" id="1_d4xn7"]
 [ext_resource type="Texture2D" uid="uid://ctvlifnjhl1ag" path="res://assets/Tile1.png" id="2_5hr7a"]
+[ext_resource type="PackedScene" uid="uid://dft4t1c7bomyt" path="res://scenes/bullet.tscn" id="2_b0jht"]
+[ext_resource type="PackedScene" uid="uid://cboq57h3y5pbg" path="res://scenes/revolver.tscn" id="4_4tt3g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0jht"]
 atlas = ExtResource("2_5hr7a")
@@ -128,6 +130,7 @@ size = Vector2(40, 33)
 
 [node name="Main Charecter" type="CharacterBody2D" unique_id=2091563270]
 script = ExtResource("1_d4xn7")
+bulletscene = ExtResource("2_b0jht")
 
 [node name="Animated" type="AnimatedSprite2D" parent="." unique_id=934564343]
 sprite_frames = SubResource("SpriteFrames_ei6bp")
@@ -173,3 +176,10 @@ shape = SubResource("RectangleShape2D_5hr7a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HLEFT" unique_id=1580533036]
 position = Vector2(-23, 2.5)
 shape = SubResource("RectangleShape2D_b0jht")
+
+[node name="Revolver" parent="." unique_id=140919484 instance=ExtResource("4_4tt3g")]
+position = Vector2(7, 6)
+scale = Vector2(0.28125003, 0.28125003)
+
+[node name="Marker2D" type="Marker2D" parent="Revolver" unique_id=474360529]
+position = Vector2(10.666662, -3.5555553)

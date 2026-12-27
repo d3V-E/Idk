@@ -12,15 +12,22 @@ var attackrun = false
 
 @onready var animation : AnimatedSprite2D = $Animated
 
-
+@export var bulletscene : PackedScene
 @onready var lup:Area2D = $LUP
 @onready var lright:Area2D = $LRIGHT
 @onready var lleft:Area2D = $LLEFT
 @onready var ldown:Area2D = $LDOWN
+@onready var hright:Area2D = $HRIGHT
+@onready var hleft:Area2D = $HLEFT
+@onready var rev:AnimatedSprite2D = $Revolver
+@onready var mark:Marker2D = $Revolver/Marker2D
 
 func _ready():
 	for loc in [lleft , lright , lup , ldown]:
 		loc.body_entered.connect(on_lbox_entered)
+	for hoc in [hleft , hright]:
+		hoc.body_entered.connect(on_hbox_entered)
+	rev.visible = false
 
 
 func _physics_process(delta: float):
@@ -38,6 +45,8 @@ func _physics_process(delta: float):
 	if direction:
 		velocity.x = direction * speed
 		animation.flip_h = (direction < 0)
+		rev.scale.x = -1 if direction < 0 else 1
+		rev.position.x = -6 if direction < 0 else 6
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 	
@@ -64,12 +73,14 @@ func _physics_process(delta: float):
 			sword = true
 			ranged = false
 			jumpallow = true
+			rev.visible = false
 			speed = 275
 			dmg = 1
 		elif sword == true:
 			mode = "Nothing"
 			sword = false
 			jumpallow = true
+			rev.visible = false
 			speed = 300
 			dmg = 0
 	
@@ -79,10 +90,12 @@ func _physics_process(delta: float):
 			ranged = true
 			sword = false
 			jumpallow = false
+			rev.visible = true
 			speed = 250
 		elif ranged == true:
 			mode = "Nothing"
 			ranged = false
+			rev.visible = false
 			speed = 300
 			jumpallow = true
 	
@@ -99,6 +112,26 @@ func _physics_process(delta: float):
 			lswing(lup)
 		elif Input.is_action_just_pressed("Down"):
 			lswing(ldown)
+	
+	if not attackrun and sword == true and mode == "Heavy":
+		if Input.is_action_just_pressed("Left"):
+			hswing(hleft)
+		elif Input.is_action_just_pressed("Right"):
+			hswing(hright)
+	
+	if ranged == true:
+		if Input.is_action_just_pressed("Left"):
+			rev.scale.x = -1
+			rev.position.x = -6
+			rev.play("Shot")
+			shoot(Vector2.LEFT)
+		elif Input.is_action_just_pressed("Right"):
+			rev.scale.x = 1
+			rev.position.x = 6
+			rev.play("Shot")
+			shoot(Vector2.RIGHT)
+	
+	
 	move_and_slide()
 
 
@@ -116,3 +149,26 @@ func lswing(loc : Area2D):
 func on_lbox_entered(body):
 	if body.has_method("tdmg"):
 		body.tdmg(dmg)
+
+
+func hswing(hoc : Area2D):
+	attackrun = true
+	var hbox : CollisionShape2D = hoc.get_child(0)
+	hoc.monitoring = true
+	hbox.disabled = false
+	await get_tree().create_timer(0.15).timeout
+	hoc.monitoring = false
+	hbox.disabled = true
+	attackrun = false
+
+
+func on_hbox_entered(body):
+	if body.has_method("tdmg"):
+		body.tdmg(dmg)
+
+
+func shoot(dir : Vector2):
+	var bullet = bulletscene.instantiate()
+	bullet.global_position = mark.global_position
+	bullet.dir = dir
+	get_parent().add_child(bullet)
