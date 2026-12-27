@@ -128,7 +128,7 @@ size = Vector2(40, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0jht"]
 size = Vector2(40, 33)
 
-[node name="Main Charecter" type="CharacterBody2D" unique_id=2091563270]
+[node name="Player" type="CharacterBody2D" unique_id=2091563270]
 script = ExtResource("1_d4xn7")
 bulletscene = ExtResource("2_b0jht")
 

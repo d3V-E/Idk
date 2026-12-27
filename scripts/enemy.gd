@@ -32,3 +32,11 @@ func tdmg(amnt):
 	hp -= amnt
 	if hp <= 0:
 		queue_free()
+
+
+
+
+
+func _on_area_2d_body_entered(body: Node2D):
+	if body.name == "Player":
+		get_tree().reload_current_scene()
