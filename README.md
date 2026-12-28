@@ -30,3 +30,9 @@ In heavy mode and revolver you cannot jump at all
 
 Use arrow keys to attack
 Left arrow key = left attack and so on
+
+
+The enemy spawns around the center of the map and jumps at time intervals
+You have 1 life and the enemy has 2 hp and there is a slight cooldown in light attack 
+
+This was made using godot v4.7.2 stable
